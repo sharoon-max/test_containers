@@ -1,0 +1,16 @@
+version: '3.8'
+
+services: 
+  web-app:
+    build: ./app
+    expose:
+      - "6000"
+
+  ngnix-proxy-app:
+    build: ./nginx
+    expose:
+      - "3000"
+    ports:
+      - "400:3000"
+    depends_on:
+      - web-app

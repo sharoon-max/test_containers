@@ -1,0 +1,20 @@
+# 1. Use the small Alpine-based Node.js image
+FROM node:alpine
+
+# 2. Create a directory inside the container for your code
+WORKDIR /usr/src/app
+
+# 3. Copy package files first (to cache dependencies)
+COPY package*.json ./
+
+# 4. Install production dependencies
+RUN npm install --only=production
+
+# 5. Copy the rest of your application code
+COPY . .
+
+# 6. Expose the port your app runs on (3000 is standard for Node)
+EXPOSE 3000
+
+# 7. Start the application
+CMD ["node", "index.js"]

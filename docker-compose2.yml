@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  node-app:
+    build: ./app
+    expose:
+      - 3000 # Internal port only
+
+  nginx-proxy:
+    image: nginx:alpine
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - 80:80 # External access
+    depends_on:
+      - node-app
